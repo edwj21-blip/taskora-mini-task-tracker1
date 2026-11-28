@@ -1,0 +1,173 @@
+TASKORA – MINI TASK TRACKER
+Prompt History / AI Interaction Log
+================================================================================
+
+Tool Used: Google Antigravity (Gemini / Claude Sonnet 4.6 Thinking model)
+Date: 28 November 2026
+Purpose: Internship Technical Evaluation – Task Tracker Web Application
+
+================================================================================
+NOTE ON THIS FILE
+================================================================================
+
+This file contains the actual prompt submitted to the AI coding tool during
+development of Taskora – Mini Task Tracker. No prompt history has been
+fabricated. Only the genuine interaction is recorded here.
+
+================================================================================
+PROMPT 1 – FULL MASTER PROMPT (Submitted to AI)
+================================================================================
+
+The following single comprehensive prompt was submitted to Google Antigravity:
+
+---
+
+[FULL MASTER PROMPT SUBMITTED – summarised below for readability]
+
+Role: Act as a Senior Frontend Developer, UI/UX Designer, JavaScript Engineer
+      and Software Quality Assurance Engineer.
+
+Task: Build a complete, professional, responsive and fully functional
+      single-page web application named TASKORA – MINI TASK TRACKER.
+
+Tagline: "Plan Better. Track Progress. Get Things Done."
+
+Technology Stack: HTML5, CSS3, Vanilla JavaScript, Browser Local Storage only.
+
+Mandatory Requirements (6 features):
+  1. Add a task with title and due date
+  2. Display all tasks in a list
+  3. Mark a task as Done (strikethrough)
+  4. Delete an individual task
+  5. Filter: All / Pending / Done
+  6. Preserve tasks after page refresh (Local Storage)
+
+Additional requirements included in the prompt:
+  - Professional SaaS-style dashboard design
+  - Colour palette: Navy, Royal Blue, Soft Blue, White, Amber, Green, Red
+  - Inter font family
+  - Supplied Taskora hero image integration
+  - Full mobile responsiveness (320px to desktop)
+  - Overdue date detection and badge display
+  - Search functionality combined with active filter
+  - Dynamic task statistics (Total, Pending, Completed)
+  - Toast notification system
+  - Accessible HTML (ARIA labels, keyboard navigation)
+  - Local Storage error handling
+  - Separate files: index.html, style.css, script.js, README.md
+
+The prompt also included:
+  - Detailed design direction (clean, modern, professional)
+  - Exact CSS colour values
+  - Required JavaScript function names
+  - Testing checklist (30 test cases)
+  - Development phase breakdown (12 phases)
+  - Submission requirements
+
+Hero image uploaded: assets/taskora-hero.png
+(A professional man working on a laptop in a modern office, with
+Taskora branding, checklist and planner interface visible.)
+
+---
+
+================================================================================
+AI RESPONSE – ACTIONS TAKEN
+================================================================================
+
+The AI (Google Antigravity) responded by:
+
+1. Creating the project directory:
+   C:\Users\HP\.gemini\antigravity\scratch\taskora-mini-task-tracker\
+
+2. Creating the assets/ subdirectory and copying the hero image.
+
+3. Generating index.html:
+   - Semantic HTML5 structure
+   - Sticky responsive header with logo, desktop nav, mobile hamburger
+   - Hero section with heading, description, CTA button and hero image
+   - Three dynamic statistics cards (Total, Pending, Completed)
+   - Create New Task form with title input, date input and validation
+   - My Tasks section with search box, filter tabs and dynamic task list
+   - About section with feature highlights
+   - Professional footer
+
+4. Generating style.css:
+   - CSS custom properties (design tokens) for the full colour palette
+   - Responsive layout using CSS Grid and Flexbox
+   - Media queries at 900px, 600px and 380px breakpoints
+   - Card design with shadows and rounded corners
+   - Task card styles for Pending, Done and Overdue states
+   - Badge styles (Pending amber, Done green, Overdue red)
+   - Toast notification animation (slide in/out from right)
+   - Mobile navigation drawer
+   - Smooth transitions on interactive elements
+   - Accessible focus indicators
+
+5. Generating script.js:
+   - 'use strict' mode
+   - Single tasks[] array as source of truth
+   - loadTasks() with JSON validation and error handling
+   - saveTasks() with try/catch for storage errors
+   - addTask() with duplicate prevention and form reset
+   - validateTask() with inline field-level error messages
+   - renderTasks() using document fragments for performance
+   - buildTaskCard() using textContent (not innerHTML) for user data
+   - toggleTask() – marks done or reopens tasks
+   - deleteTask() – removes by unique ID only
+   - filterTasks() – returns filtered copy, never mutates original
+   - searchTasks() – case-insensitive title search
+   - setFilter() – updates active state and re-renders
+   - updateStatistics() – live counter recalculation
+   - updateFilterCounts() – per-tab badge counts
+   - isOverdue() – local timezone safe date comparison
+   - getLocalDate() – local YYYY-MM-DD without UTC offset errors
+   - formatDate() – human-readable "28 Nov 2026" display
+   - generateId() – timestamp + random unique ID
+   - showToast() – temporary non-blocking notification
+   - escapeHtml() – XSS prevention for internal strings
+   - initMobileNav() – hamburger menu with outside-click dismiss
+   - initHeroButton() – scroll to form + focus input
+   - initNavHighlight() – scroll-spy active nav link
+   - init() – DOMContentLoaded entry point
+
+6. Generating README.md with:
+   - Project overview
+   - Feature table
+   - Tech stack
+   - How to run (Live Server + direct open)
+   - Local Storage explanation with code examples
+   - Date validation and timezone explanation
+   - Complete JavaScript function reference table
+   - Responsive breakpoints
+   - Browser support
+   - Known limitations
+
+================================================================================
+DEVELOPER NOTE (Genuine – 5 to 8 lines as required)
+================================================================================
+
+AI Tool Used: Google Antigravity (Gemini platform, Claude Sonnet 4.6 model).
+
+What went well: The AI generated a complete, structured application very
+quickly. The colour system, component hierarchy and JavaScript architecture
+were all well-organised from the first generation.
+
+What required attention: The date comparison logic needed careful review.
+The original approach using new Date().toISOString() can return yesterday's
+date in UTC+5:30, so I ensured the getLocalDate() function builds the date
+string directly from the local calendar fields instead.
+
+What else I checked: I verified that user-entered task titles are always set
+via textContent and never via innerHTML, to prevent XSS. I also confirmed
+that deletion uses unique IDs rather than titles, so duplicate-named tasks
+are safely handled independently.
+
+What could be improved with more time: Adding drag-and-drop task reordering,
+task priority levels (Low/Medium/High), edit-in-place functionality, task
+categories or labels, and optional due-time support. A dark mode toggle and
+Progressive Web App (PWA) manifest for home-screen installation on Android
+would also be excellent improvements for a production version.
+
+================================================================================
+END OF PROMPT HISTORY
+================================================================================

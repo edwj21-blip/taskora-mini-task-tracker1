@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Taskora – Mini Task Tracker. Plan Better. Track Progress. Get Things Done." />
+  <title>Taskora – Mini Task Tracker</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =====================================================
+       TOAST NOTIFICATION (global, outside sidebar layout)
+  ===================================================== -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =====================================================
+       APP SHELL: SIDEBAR + MAIN
+  ===================================================== -->
+  <div class="app-shell">
+
+    <!-- =================================================
+         SIDEBAR NAVIGATION
+    ================================================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+
+      <!-- Sidebar Logo -->
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon" aria-hidden="true">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="sidebar-logo-text">
+          <span class="sidebar-brand">Taskora</span>
+          <span class="sidebar-tagline">Mini Task Tracker</span>
+        </div>
+      </div>
+
+      <!-- Sidebar Nav Links -->
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <p class="sidebar-nav-label">MENU</p>
+        <a href="#dashboard" class="sidebar-link active-sidebar-link" id="nav-dashboard" data-close-menu>
+          <span class="sidebar-link-icon" aria-hidden="true"><i class="fa-solid fa-gauge-high"></i></span>
+          <span class="sidebar-link-text">Dashboard</span>
+        </a>
+        <a href="#my-tasks" class="sidebar-link" id="nav-my-tasks" data-close-menu>
+          <span class="sidebar-link-icon" aria-hidden="true"><i class="fa-solid fa-list-check"></i></span>
+          <span class="sidebar-link-text">My Tasks</span>
+        </a>
+        <a href="#about" class="sidebar-link" id="nav-about" data-close-menu>
+          <span class="sidebar-link-icon" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span>
+          <span class="sidebar-link-text">About</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Productivity Banner -->
+      <div class="sidebar-promo">
+        <div class="sidebar-promo-icon" aria-hidden="true">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+        <p class="sidebar-promo-title">Stay Productive!</p>
+        <p class="sidebar-promo-desc">Plan Better. Track Progress. Get Things Done.</p>
+      </div>
+
+    </aside>
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- =================================================
+         MAIN CONTENT AREA
+    ================================================= -->
+    <div class="main-wrapper">
+
+      <!-- -----------------------------------------------
+           TOP HEADER BAR
+      ----------------------------------------------- -->
+      <header class="top-header" id="top" role="banner">
+        <div class="top-header-left">
+          <!-- Mobile hamburger -->
+          <button class="mobile-menu-btn" id="mobile-menu-btn"
+                  aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <i class="fa-solid fa-bars" id="menu-icon" aria-hidden="true"></i>
+          </button>
+          <!-- Date pill -->
+          <div class="header-date" aria-label="Current date" id="header-date">
+            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+            <span id="header-date-text"></span>
+          </div>
+        </div>
+
+        <div class="top-header-right">
+          <div class="header-welcome">
+            <span class="header-welcome-text">Welcome, <strong>Edwin</strong></span>
+          </div>
+          <div class="header-avatar" aria-hidden="true" title="User avatar">
+            <span>E</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- -----------------------------------------------
+           MAIN PAGE CONTENT
+      ----------------------------------------------- -->
+      <main class="main-content" id="dashboard">
+
+        <!-- =========================================
+             HERO BANNER
+        ========================================= -->
+        <section class="hero-section" aria-labelledby="hero-heading">
+          <div class="hero-inner">
+
+            <!-- Hero Text -->
+            <div class="hero-text">
+              <div class="hero-welcome-badge">
+                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                <span>Today is <strong id="hero-date"></strong></span>
+              </div>
+
+              <h1 class="hero-heading" id="hero-heading">
+                Take Control of<br />
+                <span class="hero-accent">Your Day.</span>
+              </h1>
+
+              <p class="hero-desc">
+                Organize your priorities, track your progress and complete your tasks with confidence.
+              </p>
+              <p class="hero-tagline">
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                Plan Better. Track Progress. Get Things Done.
+              </p>
+
+              <a href="#create-task" class="btn btn-primary btn-hero" id="add-task-hero-btn" role="button">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                Add New Task
+              </a>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="hero-image-wrap">
+              <img
+                src="assets/taskora-hero.png"
+                alt="A professional man working on a laptop in a modern office, with Taskora branding, a task checklist and a planner interface visible — representing productivity and task management."
+                class="hero-img"
+                loading="eager"
+                width="720"
+                height="405"
+              />
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =========================================
+             STATISTICS CARDS
+        ========================================= -->
+        <section class="stats-section" id="stats-section" aria-label="Task statistics">
+          <div class="stats-grid" role="list">
+
+            <!-- Total -->
+            <div class="stat-card stat-total" role="listitem" aria-label="Total tasks">
+              <div class="stat-card-left">
+                <span class="stat-number" id="stat-total">0</span>
+                <span class="stat-label">Total Tasks</span>
+                <span class="stat-sub">All tasks created</span>
+              </div>
+              <div class="stat-icon-wrap" aria-hidden="true">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <div class="stat-bg-deco" aria-hidden="true"></div>
+            </div>
+
+            <!-- Pending -->
+            <div class="stat-card stat-pending" role="listitem" aria-label="Pending tasks">
+              <div class="stat-card-left">
+                <span class="stat-number" id="stat-pending">0</span>
+                <span class="stat-label">Pending</span>
+                <span class="stat-sub">In progress</span>
+              </div>
+              <div class="stat-icon-wrap" aria-hidden="true">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div class="stat-bg-deco" aria-hidden="true"></div>
+            </div>
+
+            <!-- Completed -->
+            <div class="stat-card stat-completed" role="listitem" aria-label="Completed tasks">
+              <div class="stat-card-left">
+                <span class="stat-number" id="stat-completed">0</span>
+                <span class="stat-label">Completed</span>
+                <span class="stat-sub">Tasks finished</span>
+              </div>
+              <div class="stat-icon-wrap" aria-hidden="true">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <div class="stat-bg-deco" aria-hidden="true"></div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =========================================
+             ADD NEW TASK FORM
+        ========================================= -->
+        <section class="create-task-section" id="create-task" aria-labelledby="create-task-heading">
+          <div class="section-card">
+
+            <div class="section-card-header">
+              <div class="section-card-icon" aria-hidden="true">
+                <i class="fa-solid fa-plus"></i>
+              </div>
+              <div>
+                <h2 class="section-card-title" id="create-task-heading">Add New Task</h2>
+                <p class="section-card-sub">Fill in the details below to add a new task.</p>
+              </div>
+            </div>
+
+            <form class="task-form" id="task-form" novalidate aria-label="Add new task form">
+
+              <div class="form-row">
+
+                <!-- Title -->
+                <div class="form-group form-group-title">
+                  <label for="task-title" class="form-label">
+                    <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                    Task Title <span class="required" aria-label="required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="task-title"
+                    name="task-title"
+                    class="form-input"
+                    placeholder="e.g. Complete internship assignment"
+                    maxlength="200"
+                    autocomplete="off"
+                    aria-required="true"
+                    aria-describedby="title-error"
+                  />
+                  <span class="field-error" id="title-error" role="alert" aria-live="polite"></span>
+                </div>
+
+                <!-- Due Date -->
+                <div class="form-group form-group-date">
+                  <label for="task-due-date" class="form-label">
+                    <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                    Due Date <span class="required" aria-label="required">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    id="task-due-date"
+                    name="task-due-date"
+                    class="form-input"
+                    aria-required="true"
+                    aria-describedby="date-error"
+                  />
+                  <span class="field-error" id="date-error" role="alert" aria-live="polite"></span>
+                </div>
+
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-add-task" id="add-task-btn">
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                  Add Task
+                </button>
+                <button type="button" class="btn btn-ghost" id="clear-form-btn">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                  Clear
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </section>
+
+        <!-- =========================================
+             MY TASKS LIST
+        ========================================= -->
+        <section class="my-tasks-section" id="my-tasks" aria-labelledby="my-tasks-heading">
+          <div class="section-card">
+
+            <!-- Top Bar: Heading + Search -->
+            <div class="tasks-top-bar">
+              <div class="tasks-heading-wrap">
+                <div class="section-card-icon" aria-hidden="true">
+                  <i class="fa-solid fa-list-check"></i>
+                </div>
+                <div>
+                  <h2 class="section-card-title" id="my-tasks-heading">My Tasks</h2>
+                  <p class="section-card-sub">Manage and track all your tasks here.</p>
+                </div>
+              </div>
+
+              <!-- Search -->
+              <div class="search-wrap">
+                <label for="search-input" class="sr-only">Search tasks</label>
+                <div class="search-box">
+                  <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                  <input
+                    type="search"
+                    id="search-input"
+                    class="search-input"
+                    placeholder="Search tasks…"
+                    aria-label="Search tasks"
+                    autocomplete="off"
+                  />
+                  <button class="clear-search-btn" id="clear-search-btn" aria-label="Clear search" hidden>
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs" role="tablist" aria-label="Filter tasks">
+              <button class="filter-btn active-filter" data-filter="all" role="tab" aria-selected="true" aria-controls="task-list">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                All
+                <span class="filter-count" id="filter-count-all">0</span>
+              </button>
+              <button class="filter-btn" data-filter="pending" role="tab" aria-selected="false" aria-controls="task-list">
+                <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                Pending
+                <span class="filter-count" id="filter-count-pending">0</span>
+              </button>
+              <button class="filter-btn" data-filter="done" role="tab" aria-selected="false" aria-controls="task-list">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                Done
+                <span class="filter-count" id="filter-count-done">0</span>
+              </button>
+            </div>
+
+            <!-- Task List (dynamic) -->
+            <div class="task-list" id="task-list" role="tabpanel" aria-label="Task list" aria-live="polite">
+              <!-- Rendered by script.js -->
+            </div>
+
+          </div>
+        </section>
+
+      </main><!-- /.main-content -->
+
+      <!-- -----------------------------------------------
+           ABOUT SECTION
+      ----------------------------------------------- -->
+      <section class="about-section" id="about" aria-labelledby="about-heading">
+        <div class="about-inner">
+          <div class="about-logo-wrap">
+            <div class="about-logo-icon" aria-hidden="true">
+              <i class="fa-solid fa-check"></i>
+            </div>
+          </div>
+          <h2 class="about-title" id="about-heading">Taskora – Mini Task Tracker</h2>
+          <p class="about-tagline">"Stay Organized. Stay Productive."</p>
+          <p class="about-desc">
+            Taskora is a lightweight, browser-based productivity application built with pure HTML, CSS and
+            Vanilla JavaScript. All your tasks are saved locally — no account, no backend, no fuss.
+          </p>
+          <div class="about-features">
+            <div class="about-feature">
+              <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+              <span>Local Storage</span>
+            </div>
+            <div class="about-feature">
+              <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+              <span>Fully Responsive</span>
+            </div>
+            <div class="about-feature">
+              <i class="fa-solid fa-filter" aria-hidden="true"></i>
+              <span>Smart Filters</span>
+            </div>
+            <div class="about-feature">
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+              <span>Overdue Detection</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- -----------------------------------------------
+           FOOTER
+      ----------------------------------------------- -->
+      <footer class="site-footer" role="contentinfo">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <div class="footer-logo-icon" aria-hidden="true">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <span class="footer-name">Taskora</span>
+          </div>
+          <p class="footer-tagline">Plan Better. Track Progress. Get Things Done.</p>
+          <p class="footer-copy">&copy; <span id="footer-year"></span> Taskora Mini Task Tracker &mdash; HTML, CSS &amp; Vanilla JS</p>
+        </div>
+      </footer>
+
+      <!-- Mobile nav also exists as a drawer inside sidebar via JS -->
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true" style="display:none"></nav>
+
+    </div><!-- /.main-wrapper -->
+  </div><!-- /.app-shell -->
+
+  <script src="script.js"></script>
+</body>
+</html>
